@@ -110,7 +110,7 @@ const raised=donations.filter(d=>d.ok&&d.fund==='General').reduce((s,d)=>s+Numbe
 const spent=expenses.reduce((s,e)=>s+Number(e.amt||0),0); const zakatPool=donations.filter(d=>d.ok&&d.fund==='Zakat').reduce((s,d)=>s+Number(d.amt||0),0);
 const[me,setMe]=useState({name:'',cat:'Donor Member',photo:null,hide:false,monthly:[500,500,1000,500,500,1000]});
 const log=(what)=>setAudit(a=>[{who:'Admin',what,at:now()},...a]);
-const ctx={go,page,camp,setCamp,dcamp,setDcamp,dpre,setDpre,lang,t,donations,setDonations,members,setMembers,expenses,setExpenses,camps,setCamps,proofs,setProofs,bloodDonors,setBloodDonors,scholars,setScholars,fb,setFb,audit,log,zakatPool,setZakatPool,me,setMe,setModal,cats,raised,spent,adminOK,setAdminOK,team,setTeam};
+const ctx={go,page,camp,setCamp,dcamp,setDcamp,dpre,setDpre,lang,t,donations,setDonations,members,setMembers,expenses,setExpenses,camps,setCamps,proofs,setProofs,bloodDonors,setBloodDonors,scholars,setScholars,fb,setFb,audit,log,zakatPool,me,setMe,setModal,cats,raised,spent,adminOK,setAdminOK,team,setTeam};
 useEffect(()=>{Object.entries(THEME.colors).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));document.body.className=lang==='bn'?'bn':''},[lang]);
 useEffect(()=>{
   const u1=db.collection('donations').orderBy('ts','desc').onSnapshot(s=>{if(!s.empty)setDonations(s.docs.map(d=>({docId:d.id,...d.data()})))});
