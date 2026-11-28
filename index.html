@@ -106,11 +106,10 @@ const[fb,setFb]=useState([{id:1,type:'Suggestion',text:'Please add Sylhet volunt
 const[scholars,setScholars]=useState([{id:104,n:'104',name:'Student #104',cls:'Class 10',d:'Dinajpur',gpa:'5.00',need:'Monthly Tuition & Science Books',amt:1500,got:900,approved:true},{id:112,n:'112',name:'Student #112',cls:'Class 8',d:'Kurigram',gpa:'4.88',need:'School Fees & Uniform',amt:1000,got:250,approved:true},{id:87,n:'087',name:'Student #087',cls:'HSC 1st Year',d:'Barishal',gpa:'5.00',need:'Coaching Fees & Reference Books',amt:2000,got:1400,approved:true}]);
 const[audit,setAudit]=useState([{who:'System',what:'Platform initialised',at:now()}]);
 const[team,setTeam]=useState([{id:1,name:'Mohammad Ali',role:'Founder & CEO',photo:'Mohammad Ali.jpg',link:'https://mohammadali239.github.io/Mohammad-Ali/'},{id:2,name:'Ayesha Siddika',role:'Programs Lead',photo:null},{id:3,name:'Kamal Hossain',role:'Finance & Transparency',photo:null},{id:4,name:'Mitu Rahman',role:'Volunteer Coordinator',photo:null}]);
-const raised=donations.filter(d=>d.ok&&d.fund==='General').reduce((s,d)=>s+Number(d.amt||0),0); const spent=expenses.reduce((s,e)=>s+Number(e.amt||0),0); const zakatPool=donations.filter(d=>d.ok&&d.fund==='Zakat').reduce((s,d)=>s+Number(d.amt||0),0);
+const raised=donations.filter(d=>d.ok&&d.fund==='General').reduce((s,d)=>s+Number(d.amt||0),0); 
+const spent=expenses.reduce((s,e)=>s+Number(e.amt||0),0); const zakatPool=donations.filter(d=>d.ok&&d.fund==='Zakat').reduce((s,d)=>s+Number(d.amt||0),0);
 const[me,setMe]=useState({name:'',cat:'Donor Member',photo:null,hide:false,monthly:[500,500,1000,500,500,1000]});
 const log=(what)=>setAudit(a=>[{who:'Admin',what,at:now()},...a]);
-const raised=donations.filter(d=>d.ok&&d.fund==='General').reduce((s,d)=>s+Number(d.amt||0),0);
-const spent=expenses.reduce((s,e)=>s+Number(e.amt||0),0);
 const ctx={go,page,camp,setCamp,dcamp,setDcamp,dpre,setDpre,lang,t,donations,setDonations,members,setMembers,expenses,setExpenses,camps,setCamps,proofs,setProofs,bloodDonors,setBloodDonors,scholars,setScholars,fb,setFb,audit,log,zakatPool,setZakatPool,me,setMe,setModal,cats,raised,spent,adminOK,setAdminOK,team,setTeam};
 useEffect(()=>{Object.entries(THEME.colors).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));document.body.className=lang==='bn'?'bn':''},[lang]);
 useEffect(()=>{
@@ -177,7 +176,7 @@ function EduRules(){return(<Sec title='Scholarship eligibility & success stories
 
 function Ledger({title,color,rows,bal}){return(<div className='card'><b style={{color}}>{title}</b><p className='text-sm mb-2'>Balance: <b>{money(bal)}</b></p><div className='text-sm space-y-1'>{rows.map((r,i)=><div key={i} className='flex justify-between border-b py-1'><span>{r[0]}</span><b className={r[1]<0?'tb':'text-green-700'}>{r[1]<0?'−':'+'}{money(Math.abs(r[1]))}</b></div>)}</div></div>)}
 function Ledgers(){const{donations,expenses,zakatPool,raised,spent}=useT();
-const g=[['Funds collected to date (sample)',500000],...donations.filter(d=>d.fund==='General'&&d.ok&&Number(d.id.slice(2))>1003).map(d=>[d.id+' · '+(d.anon?'Anonymous':d.name),d.amt]),...expenses.map(e=>[e.proj+' · '+e.date,-e.amt]),['Earlier expenses (sample)',-65000]];
+const g=[...donations.filter(d=>d.fund==='General'&&d.ok).map(d=>[d.id+' · '+(d.anon?'Anonymous':d.name),d.amt]),...expenses.map(e=>[e.proj+' · '+e.date,-e.amt])];
 const z=donations.filter(d=>d.fund==='Zakat').map(d=>[d.id+' · '+(d.anon?'Anonymous':d.name)+(d.ok?'':' (pending)'),d.amt]);
 return(<Sec title='General vs Zakat fund ledgers' color='var(--zakat)' sub='Zakat money is tracked in its own ledger and is never mixed with the general fund.'><div className='grid md:grid-cols-2 gap-4'><Ledger title='General fund' color='var(--primary)' rows={g} bal={raised-spent}/><Ledger title='Zakat fund' color='var(--zakat)' rows={z} bal={zakatPool}/></div></Sec>)}
 
